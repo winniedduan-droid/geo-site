@@ -3,11 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { DASHBOARD_BANNER, DASHBOARD_URL } from '../data/siteContent';
 import { Reveal } from './Reveal';
 
-interface DashboardBannerProps {
-  onOpenLeadModal: (mode: 'demo' | 'diagnosis') => void;
-}
-
-export function DashboardBanner({ onOpenLeadModal }: DashboardBannerProps) {
+export function DashboardBanner() {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
@@ -73,13 +69,6 @@ export function DashboardBanner({ onOpenLeadModal }: DashboardBannerProps) {
                   {DASHBOARD_BANNER.primaryCta}
                   <ArrowUpRight className="h-4 w-4 shrink-0" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => onOpenLeadModal('demo')}
-                  className="inline-flex h-11 items-center justify-center rounded-xl border border-white/25 bg-white/5 px-6 text-[14px] font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/15 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  {DASHBOARD_BANNER.secondaryCta}
-                </button>
               </div>
             </div>
           </div>

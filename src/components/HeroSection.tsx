@@ -18,11 +18,7 @@ import {
   HERO_CONTENT,
 } from '../data/siteContent';
 
-interface HeroSectionProps {
-  onOpenLeadModal: (mode: 'demo' | 'diagnosis') => void;
-}
-
-export function HeroSection({ onOpenLeadModal }: HeroSectionProps) {
+export function HeroSection() {
   const [rangeKey, setRangeKey] = useState<'7d' | '14d'>('7d');
   const activeData =
     DASHBOARD_PREVIEW_DATA.ranges.find((r) => r.key === rangeKey) ??
@@ -67,7 +63,7 @@ export function HeroSection({ onOpenLeadModal }: HeroSectionProps) {
                 {HERO_CONTENT.subtitle}
               </p>
 
-              {/* 双 CTA 按钮 */}
+              {/* 主 CTA 按钮 */}
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <a
                   href={DASHBOARD_URL}
@@ -78,13 +74,6 @@ export function HeroSection({ onOpenLeadModal }: HeroSectionProps) {
                   {HERO_CONTENT.primaryCta}
                   <ArrowUpRight className="h-4 w-4 shrink-0" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => onOpenLeadModal('diagnosis')}
-                  className="inline-flex h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 text-[15px] font-semibold text-[#0B1F3A] transition-colors hover:border-[#1D4ED8] hover:bg-[#F6F8FB] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-                >
-                  {HERO_CONTENT.secondaryCta}
-                </button>
               </div>
             </div>
           </div>

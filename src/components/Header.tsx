@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { DASHBOARD_URL, NAV_ITEMS, SITE_META } from '../data/siteContent';
+import { Menu, X } from 'lucide-react';
+import { NAV_ITEMS, SITE_META } from '../data/siteContent';
 
 interface HeaderProps {
-  onOpenLeadModal: (mode: 'demo' | 'diagnosis') => void;
   onNavigateSection: (href: string) => void;
 }
 
-export function Header({ onOpenLeadModal, onNavigateSection }: HeaderProps) {
+export function Header({ onNavigateSection }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -70,26 +69,6 @@ export function Header({ onOpenLeadModal, onNavigateSection }: HeaderProps) {
           ))}
         </nav>
 
-        {/* 右侧：双操作按钮 */}
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={() => onOpenLeadModal('demo')}
-            className="inline-flex h-9 items-center justify-center rounded-lg border border-slate-300/90 bg-white px-4 text-[13px] font-semibold text-[#0B1F3A] transition-colors hover:border-[#1D4ED8]/50 hover:bg-[#F6F8FB] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-          >
-            预约演示
-          </button>
-          <a
-            href={DASHBOARD_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-9 items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-[#0B1F3A] to-[#1D4ED8] px-4 text-[13px] font-semibold text-white shadow-[0_2px_8px_rgba(29,78,216,0.22)] transition-all hover:from-[#132F55] hover:to-[#1E40AF] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
-          >
-            进入产品后台
-            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-          </a>
-        </div>
-
         {/* 移动端菜单按钮 */}
         <button
           type="button"
@@ -119,27 +98,6 @@ export function Header({ onOpenLeadModal, onNavigateSection }: HeaderProps) {
                 {item.label}
               </a>
             ))}
-            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:hidden">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenLeadModal('demo');
-                }}
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-[14px] font-semibold text-[#0B1F3A] cursor-pointer"
-              >
-                预约演示
-              </button>
-              <a
-                href={DASHBOARD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-[#0B1F3A] to-[#1D4ED8] px-4 text-[14px] font-semibold text-white"
-              >
-                进入产品后台
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </div>
           </nav>
         </div>
       )}
