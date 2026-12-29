@@ -6,6 +6,7 @@ import { ProcessSection } from './components/ProcessSection';
 import { SolutionsSection } from './components/SolutionsSection';
 import { DashboardBanner } from './components/DashboardBanner';
 import { EndorsementSection } from './components/EndorsementSection';
+import { CoreAdvantagesSection } from './components/CoreAdvantagesSection';
 import { Footer } from './components/Footer';
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
         <HeroSection />
         <CapabilitiesSection />
         <ProcessSection />
+        <CoreAdvantagesSection />
         <SolutionsSection />
         <DashboardBanner />
         <EndorsementSection />

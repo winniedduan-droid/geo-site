@@ -5,8 +5,8 @@ import bannerNavyImg from '../assets/images/banner_authority_navy_1798452187839.
  * 说明：所有标注 [待补足] 或 [待替换] 的字段均可在此文件一键替换，无需改动业务组件代码。
  */
 
-// [待补足] 暂不设置跳转地址；后续拿到真实落地页链接后直接填入即可（例如 https://app.geo.youth.cn/login）
-export const DASHBOARD_URL = '';
+// 产品后台落地页跳转地址（首屏主按钮与深色 Banner 按钮共用）
+export const DASHBOARD_URL = 'https://agency.geozhijian360.com/agency.html?agencyAccount=37&tab=clientSettings';
 
 export const SITE_META = {
   brandName: '中青可信GEO',
@@ -433,6 +433,55 @@ export const ENDORSEMENT_SECTION = {
     { name: '标杆零售合作品牌', category: '客户徽章占位 [待替换]' },
     { name: '标杆医疗健康企业', category: '客户徽章占位 [待替换]' },
   ],
+};
+
+export interface CoreAdvantageItem {
+  title: string;
+  summary: string;
+}
+
+export const CORE_ADVANTAGES_SECTION = {
+  kicker: '核心优势',
+  title: '中青可信GEO核心优势',
+  subtitle:
+    '依托中央级主流媒体公信力、全链路采编能力与全国青年生态，为企业与机构构建可核验、可持续的 AI 时代信源与增长底座。',
+  items: [
+    {
+      title: '权威内容与品牌信任',
+      summary:
+        '中国青年报作为中央级主流媒体，具备长期积累的公信力、青年用户基础与社会影响力；在生成式搜索与 AI 问答中，权威可核验信源更易被采信引用，有效降低虚假信息、侵权与品牌舆情风险。',
+    },
+    {
+      title: '全链路内容生产能力',
+      summary:
+        '覆盖选题策划、采访报道、事实核查、编辑审核、视觉制作与多平台分发全链路，更懂新闻表达与传播规律，可将企业、行业及公共议题转化为结构化、模块化、易于大模型理解与检索的语料，持续沉淀可复用知识资产。',
+    },
+    {
+      title: '媒体融合与多渠道触达',
+      summary:
+        '依托中国青年报、中青在线及新媒体矩阵构建“报道＋账号＋短视频＋活动＋社群”组合体系，新媒体用户达 3.2 亿（抖音 3,100 万、微信 2,500 万、快手 500 万），客户端下载量 3,200 万，通过多端内容与真实案例持续训练、验证并放大引用与转化。',
+    },
+    {
+      title: '政策理解与合规风控',
+      summary:
+        '在意识形态、新闻纪律、版权保护、数据安全与广告合规上管理成熟，熟悉互联网新闻信息服务与内容治理要求，围绕 AI 生成内容、来源标注、知识产权、商业合作与数据使用建立严格审核流程，支撑稳健可持续交付。',
+    },
+    {
+      title: '青年场景与行业资源',
+      summary:
+        '长期服务青年群体，在教育、就业、成长、文化、消费、科技、公益等领域沉淀专家、机构、高校、企业与地方资源，结合真实场景、典型案例与专业访谈构建问答库与内容生态，让 GEO 更贴近用户决策。',
+    },
+    {
+      title: '产学研协同与长期运营',
+      summary:
+        '联合高校、科研机构、AI 企业与行业协会推进 GEO 标准研究、效果监测、模型评测与产品共创，依托持续采编与组织化运营跑通“内容生产—知识结构化—模型投放—数据监测—动态优化”闭环，避免一次性投放。',
+    },
+    {
+      title: '特色渠道构筑权威信源',
+      summary:
+        '拥有中青校媒（全国 6,000 家理事单位，联动高校宣传部与学生会）及全国 3,000 余家县级团委“中青号”协作网络，并在创业教育领域拥有可计入学分的“KAB创业教育”课程，同时与 36氪、钛媒体等专业媒体保持长期内容合作。',
+    },
+  ] as CoreAdvantageItem[],
 };
 
 export interface FaqItem {
