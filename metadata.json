@@ -1,0 +1,6 @@
+{
+  "name": "中青可信GEO - AI 搜索可信优化平台",
+  "description": "中青报推出的生成式引擎优化（GEO）商业化官方网站，帮助品牌在 AI 时代被可信看见、被优先引用。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
