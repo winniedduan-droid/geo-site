@@ -5,8 +5,8 @@ import bannerNavyImg from '../assets/images/banner_authority_navy_1798452187839.
  * 说明：所有标注 [待补足] 或 [待替换] 的字段均可在此文件一键替换，无需改动业务组件代码。
  */
 
-// [待补足] 替换为真实的中青可信GEO 产品后台子页面链接（例如 https://app.geo.youth.cn/login）
-export const DASHBOARD_URL = 'https://geo.youth.cn/';
+// [待补足] 暂不设置跳转地址；后续拿到真实落地页链接后直接填入即可（例如 https://app.geo.youth.cn/login）
+export const DASHBOARD_URL = '';
 
 export const SITE_META = {
   brandName: '中青可信GEO',

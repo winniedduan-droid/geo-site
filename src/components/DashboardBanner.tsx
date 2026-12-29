@@ -60,15 +60,26 @@ export function DashboardBanner() {
               </div>
 
               <div className="flex flex-col items-stretch gap-3.5 sm:flex-row lg:col-span-5 lg:flex-col lg:items-end">
-                <a
-                  href={DASHBOARD_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-13 items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-7 text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(29,78,216,0.35)] transition-all hover:bg-[#2563EB] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1F3A]"
-                >
-                  {DASHBOARD_BANNER.primaryCta}
-                  <ArrowUpRight className="h-4 w-4 shrink-0" />
-                </a>
+                {DASHBOARD_URL ? (
+                  <a
+                    href={DASHBOARD_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-13 items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-7 text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(29,78,216,0.35)] transition-all hover:bg-[#2563EB] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1F3A]"
+                  >
+                    {DASHBOARD_BANNER.primaryCta}
+                    <ArrowUpRight className="h-4 w-4 shrink-0" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    aria-disabled="true"
+                    className="inline-flex h-13 items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-7 text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(29,78,216,0.35)] whitespace-nowrap shrink-0 cursor-default"
+                  >
+                    {DASHBOARD_BANNER.primaryCta}
+                    <ArrowUpRight className="h-4 w-4 shrink-0" />
+                  </button>
+                )}
               </div>
             </div>
           </div>

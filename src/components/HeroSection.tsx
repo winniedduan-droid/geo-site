@@ -65,15 +65,26 @@ export function HeroSection() {
 
               {/* 主 CTA 按钮 */}
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <a
-                  href={DASHBOARD_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0B1F3A] via-[#12325F] to-[#1D4ED8] px-6 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(11,31,58,0.18)] transition-all hover:brightness-110 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
-                >
-                  {HERO_CONTENT.primaryCta}
-                  <ArrowUpRight className="h-4 w-4 shrink-0" />
-                </a>
+                {DASHBOARD_URL ? (
+                  <a
+                    href={DASHBOARD_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0B1F3A] via-[#12325F] to-[#1D4ED8] px-6 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(11,31,58,0.18)] transition-all hover:brightness-110 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+                  >
+                    {HERO_CONTENT.primaryCta}
+                    <ArrowUpRight className="h-4 w-4 shrink-0" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    aria-disabled="true"
+                    className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0B1F3A] via-[#12325F] to-[#1D4ED8] px-6 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(11,31,58,0.18)] whitespace-nowrap shrink-0 cursor-default"
+                  >
+                    {HERO_CONTENT.primaryCta}
+                    <ArrowUpRight className="h-4 w-4 shrink-0" />
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -298,19 +309,6 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* 看板底部导流条 */}
-              <a
-                href={DASHBOARD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 border-t border-slate-200/80 bg-[#F6F8FB] px-5 py-3 text-[13px] transition-colors hover:bg-[#EDF2F9]"
-              >
-                <span className="text-slate-500 truncate">{DASHBOARD_PREVIEW_DATA.sampleNotice}</span>
-                <span className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] group-hover:text-[#1E40AF] whitespace-nowrap shrink-0">
-                  查看完整后台
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
-              </a>
             </div>
           </div>
         </div>
