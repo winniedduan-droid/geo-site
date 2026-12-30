@@ -65,6 +65,47 @@ export function SolutionsSection() {
             </Reveal>
           ))}
         </div>
+
+        {/* 新增子模块：四层可信信源矩阵 */}
+        <Reveal delayMs={140}>
+          <div className="mt-6 rounded-2xl border border-slate-200/80 bg-[#F6F8FB] p-6 sm:p-7">
+            <div className="max-w-3xl">
+              <div className="font-mono text-[12px] font-semibold tracking-wide text-[#1D4ED8] tabular-nums">
+                {SOLUTIONS_SECTION.sourceMatrix.kicker}
+              </div>
+              <h3 className="mt-2 text-[clamp(1.2rem,2vw,1.5rem)] font-bold leading-snug tracking-tight text-[#0B1F3A]">
+                {SOLUTIONS_SECTION.sourceMatrix.title}
+              </h3>
+              <p className="mt-2.5 text-[14px] leading-[1.7] text-slate-600">
+                {SOLUTIONS_SECTION.sourceMatrix.subtitle}
+              </p>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {SOLUTIONS_SECTION.sourceMatrix.layers.map((layer) => (
+                <article
+                  key={layer.code}
+                  className="flex h-full flex-col rounded-xl border border-slate-200/80 bg-white p-5 transition-colors hover:border-[#1D4ED8]/40"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[12px] font-semibold text-[#1D4ED8] tabular-nums">
+                      {layer.code}
+                    </span>
+                    <span className="text-[12px] font-medium text-slate-500">
+                      {layer.category}
+                    </span>
+                  </div>
+                  <h4 className="mt-2.5 text-[16px] font-bold leading-snug text-[#0B1F3A]">
+                    {layer.title}
+                  </h4>
+                  <p className="mt-2 text-[14px] leading-[1.75] text-slate-600 tabular-nums">
+                    {layer.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
